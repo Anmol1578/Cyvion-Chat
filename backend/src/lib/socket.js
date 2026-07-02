@@ -23,6 +23,29 @@ io.on("connection", (socket) => {
   // ip.emit() Send event to everyone
   io.emit("getOnlineUsers", Object.keys(userSocketMap));
 
+  // ==========================
+  // Typing Indicator
+  // ==========================
+  socket.on("typing", ({ receiverId }) => {
+    const receiverSocketId = getReceiverSocketId(receiverId);
+
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("userTyping", {
+        userId,
+      });
+    }
+  });
+
+  socket.on("stopTyping", ({ receiverId }) => {
+    const receiverSocketId = getReceiverSocketId(receiverId);
+
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit("userStoppedTyping", {
+        userId,
+      });
+    }
+  });
+
   socket.on("disconnect", () => {
     if (userId) delete userSocketMap[userId];
     io.emit("getOnlineUsers", Object.keys(userSocketMap));

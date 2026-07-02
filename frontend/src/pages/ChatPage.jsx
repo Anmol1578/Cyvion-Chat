@@ -20,6 +20,13 @@ function ChatPage() {
     (state) => state.unsubscribeFromMessages,
   );
 
+  // New additions for typing indicator //////////////////////////
+  const subscribeToTyping = useChatStore((state) => state.subscribeToTyping);
+
+  const unsubscribeFromTyping = useChatStore(
+    (state) => state.unsubscribeFromTyping,
+  );
+
   const { activeConversation, activeConversationId, isLargeScreen } =
     useSelectedConversation();
 
@@ -33,14 +40,20 @@ function ChatPage() {
 
     getMessages(activeConversationId);
     subscribeToMessages(activeConversationId);
+    subscribeToTyping(activeConversationId); // Subscribe to typing events/////////////////////////////////
 
     // cleanup
-    return () => unsubscribeFromMessages();
+    return () => {
+      unsubscribeFromMessages();
+      unsubscribeFromTyping();
+    };
   }, [
     getMessages,
     activeConversationId,
     subscribeToMessages,
     unsubscribeFromMessages,
+    subscribeToTyping,
+    unsubscribeFromTyping,
   ]);
 
   return (

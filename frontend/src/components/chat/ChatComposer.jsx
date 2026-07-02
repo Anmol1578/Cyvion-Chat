@@ -1,9 +1,12 @@
 import { Button, TextArea } from "@heroui/react";
 import { ImageIcon, LoaderIcon, SendHorizontalIcon } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import useKeyboardSound from "../../hooks/useKeyboardSound";
 import { useChatStore } from "../../store/useChatStore";
 import { useSelectedConversation } from "../../hooks/useSelectedConversation";
+
+// New import for socket
+import { useAuthStore } from "../../store/useAuthStore";
 
 export function ChatComposer() {
   const composerText = useChatStore((state) => state.composerText);
@@ -12,9 +15,17 @@ export function ChatComposer() {
   const isSendingMedia = useChatStore((state) => state.isSendingMedia);
   const sendTextMessage = useChatStore((state) => state.sendTextMessage);
   const setComposerText = useChatStore((state) => state.setComposerText);
+
+  // Added
+  const socket = useAuthStore((state) => state.socket);
+
   const { activeConversationId } = useSelectedConversation();
   const { playRandomKeyStrokeSound } = useKeyboardSound();
+
   const mediaInputRef = useRef(null);
+
+  // Added
+  const typingTimeoutRef = useRef(null);
 
   const playSoundIfEnabled = () => {
     if (isSoundEnabled) playRandomKeyStrokeSound();
@@ -22,12 +33,38 @@ export function ChatComposer() {
 
   const handleSend = async () => {
     const didSendMessage = await sendTextMessage(activeConversationId);
+
+    clearTimeout(typingTimeoutRef.current);
+
+    if (socket && activeConversationId) {
+      socket.emit("stopTyping", {
+        receiverId: activeConversationId,
+      });
+    }
+
     if (didSendMessage) playSoundIfEnabled();
   };
 
   const handleComposerTextChange = (event) => {
-    setComposerText(event.target.value);
+    const value = event.target.value;
+
+    setComposerText(value);
     playSoundIfEnabled();
+
+    // Added
+    if (!socket || !activeConversationId) return;
+
+    socket.emit("typing", {
+      receiverId: activeConversationId,
+    });
+
+    clearTimeout(typingTimeoutRef.current);
+
+    typingTimeoutRef.current = setTimeout(() => {
+      socket.emit("stopTyping", {
+        receiverId: activeConversationId,
+      });
+    }, 500);
   };
 
   const handleMediaPick = async (event) => {
@@ -42,6 +79,13 @@ export function ChatComposer() {
 
     if (didSendMessage) playSoundIfEnabled();
   };
+
+  // Added
+  useEffect(() => {
+    return () => {
+      clearTimeout(typingTimeoutRef.current);
+    };
+  }, []);
 
   return (
     <footer className="shrink-0 border-t border-border px-1.5 pb-2 pt-2 sm:px-2">
@@ -75,6 +119,7 @@ export function ChatComposer() {
         >
           <ImageIcon className="size-5 sm:size-6" strokeWidth={2} />
         </Button>
+
         <TextArea
           fullWidth
           variant="secondary"

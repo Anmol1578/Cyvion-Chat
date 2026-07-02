@@ -13,6 +13,10 @@ import { useSelectedConversation } from "../../hooks/useSelectedConversation";
 
 export function ChatHeader() {
   const isSoundEnabled = useChatStore((state) => state.isSoundEnabled);
+
+  // New addition for typing indicator/////////////////////////////
+  const isTyping = useChatStore((state) => state.isTyping);
+
   const setActiveConversationId = useChatStore(
     (state) => state.setActiveConversationId,
   );
@@ -54,8 +58,11 @@ export function ChatHeader() {
             <p className="truncate text-[15px] font-semibold leading-tight">
               {activeConversation.peer.name}
             </p>
+
             <p className="truncate text-xs text-muted">
-              {activeConversation.peer.isOnline ? (
+              {isTyping ? (
+                <span className="font-medium text-primary">Typing...</span>
+              ) : activeConversation.peer.isOnline ? (
                 <span className="font-medium text-success">Online</span>
               ) : (
                 "Offline"
