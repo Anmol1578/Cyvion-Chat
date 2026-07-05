@@ -1,5 +1,4 @@
-# 💬 Cyvion — Real-Time Messaging Platform
-
+#💬 Cyvion — Real-Time Messaging Platform
 A full-stack, production-ready real-time chat application built with React, Express, Socket.IO, and MongoDB — featuring secure authentication, media sharing, and a Dockerized monolith deployment.
 
 ---
