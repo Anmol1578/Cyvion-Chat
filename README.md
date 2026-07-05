@@ -1,7 +1,5 @@
 # 💬 Cyvion — Real-Time Messaging Platform
 
-> 💬 A real-time chat app with Socket.IO, Clerk auth, read receipts, typing indicators, and media sharing. Built with React, Express, and MongoDB.
-
 A full-stack, production-ready real-time chat application built with React, Express, Socket.IO, and MongoDB — featuring secure authentication, media sharing, and a Dockerized monolith deployment.
 
 ---
