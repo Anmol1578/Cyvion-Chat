@@ -16,10 +16,8 @@ A full-stack, production-ready real-time chat application built with React, Expr
 <img width="1919" height="989" alt="Screenshot 2026-07-05 213646" src="https://github.com/user-attachments/assets/833af784-566f-44c7-90c3-c692e66b4a1b" />
 <img width="1918" height="990" alt="Screenshot 2026-07-05 213713" src="https://github.com/user-attachments/assets/3c31121e-4951-47c6-956a-35e35abf320e" />
 <img width="1919" height="945" alt="Screenshot 2026-07-05 213744" src="https://github.com/user-attachments/assets/af45cf45-a207-4928-b701-bc331241e81a" />
-<img width="1919" height="987" alt="Screenshot 2026-07-05 213800" src="https://github.com/user-attachments/assets/6cf22c30-6fd0-43c3-8f25-b9f81750b1d6" />
 <img width="1919" height="985" alt="Screenshot 2026-07-05 213818" src="https://github.com/user-attachments/assets/64db83df-a944-45e0-a85e-a201680ff545" />
 <img width="1918" height="988" alt="Screenshot 2026-07-05 213853" src="https://github.com/user-attachments/assets/15dc6d51-0607-4ca9-9b8e-7ba09a0060ae" />
-<img width="1919" height="990" alt="Screenshot 2026-07-05 214004" src="https://github.com/user-attachments/assets/c32faa2d-7301-412c-986c-eab0393e48af" />
 
 
 ---
@@ -27,21 +25,35 @@ A full-stack, production-ready real-time chat application built with React, Expr
 ✨ Features
 
 
-🔐 Authentication & Authorization — Secure sign-up/sign-in via Clerk, with JWT-protected API routes and webhook-synced user data
-⚡ Real-Time Messaging — Bi-directional communication powered by Socket.IO; messages appear instantly without page refresh
-🖼️ Media Sharing — Send images and files in conversations via Multer + ImageKit
-💬 Conversation Sidebar — View all active conversations and online users at a glance
-🎨 Theme Support — Multiple UI themes switchable at runtime via React Context
-🖼️ Wallpaper Customization — Personalized chat backgrounds managed through a dedicated WallpaperContext
-👁️ Read Receipts — Messages show delivery and seen status so users know when their message has been read
-🟢 Online Indicators — Real-time presence dots show which users are currently active in the sidebar
-✍️ Typing Indicators — Live "is typing…" feedback appears while the other user composes a message
-🔄 Auth State Sync — Zustand-powered global auth store that stays in sync with Clerk's session lifecycle
-🕐 Cron Jobs — Automated background tasks (e.g., cleanup) running in production via the cron library
-🌐 SPA + API Monolith — Express serves both the REST API and the Vite-built React frontend from a single server
-🐳 Docker Support — Multi-stage Dockerfile for optimized production images (frontend build → backend build → lean runtime)
-🍞 Toast Notifications — User-friendly feedback for actions using react-hot-toast
-❤️ Health Check Endpoint — /health route for uptime monitoring and container orchestration
+🔐 Authentication & Authorization — Secure sign-up/sign-in via Clerk, with JWT-protected API routes and webhook-synced user data.
+
+⚡ Real-Time Messaging — Bi-directional communication powered by Socket.IO; messages appear instantly without page refresh.
+
+🖼️ Media Sharing — Send images and files in conversations via Multer + ImageKit.
+
+💬 Conversation Sidebar — View all active conversations and online users at a glance.
+
+🎨 Theme Support — Multiple UI themes switchable at runtime via React Context.
+
+🖼️ Wallpaper Customization — Personalized chat backgrounds managed through a dedicated WallpaperContext.
+
+👁️ Read Receipts — Messages show delivery and seen status so users know when their message has been read.
+
+🟢 Online Indicators — Real-time presence dots show which users are currently active in the sidebar.
+
+✍️ Typing Indicators — Live "is typing…" feedback appears while the other user composes a message.
+
+🔄 Auth State Sync — Zustand-powered global auth store that stays in sync with Clerk's session lifecycle.
+
+🕐 Cron Jobs — Automated background tasks (e.g., cleanup) running in production via the cron library.
+
+🌐 SPA + API Monolith — Express serves both the REST API and the Vite-built React frontend from a single server.
+
+🐳 Docker Support — Multi-stage Dockerfile for optimized production images (frontend build → backend build → lean runtime).
+
+🍞 Toast Notifications — User-friendly feedback for actions using react-hot-toast.
+
+❤️ Health Check Endpoint — /health route for uptime monitoring and container orchestration.
 
 ---
 
