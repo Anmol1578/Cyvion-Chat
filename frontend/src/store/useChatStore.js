@@ -23,6 +23,7 @@ export const useChatStore = create(
       isSoundEnabled: true,
       isSendingMedia: false,
       isSendingText: false,
+      isTyping: false,
 
       getUsers: async () => {
         set({ isUsersLoading: true });
@@ -138,6 +139,33 @@ export const useChatStore = create(
         socket?.off("newMessage");
       },
 
+      subscribeToTyping: (userId) => {
+        if (!userId) return;
+
+        const socket = useAuthStore.getState().socket;
+        if (!socket) return;
+
+        socket.off("userTyping");
+        socket.off("userStoppedTyping");
+
+        socket.on("userTyping", ({ userId: typingUserId }) => {
+          if (String(typingUserId) !== String(userId)) return;
+          set({ isTyping: true });
+        });
+
+        socket.on("userStoppedTyping", ({ userId: typingUserId }) => {
+          if (String(typingUserId) !== String(userId)) return;
+          set({ isTyping: false });
+        });
+      },
+
+      unsubscribeFromTyping: () => {
+        const socket = useAuthStore.getState().socket;
+        socket?.off("userTyping");
+        socket?.off("userStoppedTyping");
+        set({ isTyping: false });
+      },
+
       setSelectedUser: (selectedUser) => set({ selectedUser }),
 
       setActiveConversationId: (activeConversationId) => {
@@ -158,6 +186,7 @@ export const useChatStore = create(
               null,
             messages: isSame ? state.messages : [],
             isMessagesLoading: activeConversationId && !isSame ? true : false,
+            isTyping: false,
           };
         });
       },

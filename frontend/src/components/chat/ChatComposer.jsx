@@ -2,6 +2,7 @@ import { Button, TextArea } from "@heroui/react";
 import { ImageIcon, LoaderIcon, SendHorizontalIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 import useKeyboardSound from "../../hooks/useKeyboardSound";
+import { useAuthStore } from "../../store/useAuthStore";
 import { useChatStore } from "../../store/useChatStore";
 import { useSelectedConversation } from "../../hooks/useSelectedConversation";
 
@@ -13,10 +14,14 @@ export function ChatComposer() {
   const isSendingText = useChatStore((state) => state.isSendingText);
   const sendTextMessage = useChatStore((state) => state.sendTextMessage);
   const setComposerText = useChatStore((state) => state.setComposerText);
+  const socket = useAuthStore((state) => state.socket);
+
   const { activeConversationId } = useSelectedConversation();
   const { playRandomKeyStrokeSound } = useKeyboardSound();
+
   const mediaInputRef = useRef(null);
   const textareaRef = useRef(null);
+  const typingTimeoutRef = useRef(null);
 
   const playSoundIfEnabled = () => {
     if (isSoundEnabled) playRandomKeyStrokeSound();
@@ -29,14 +34,45 @@ export function ChatComposer() {
     el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
   }, [composerText]);
 
+  useEffect(() => {
+    return () => {
+      clearTimeout(typingTimeoutRef.current);
+    };
+  }, []);
+
   const handleSend = async () => {
     const didSendMessage = await sendTextMessage(activeConversationId);
+
+    clearTimeout(typingTimeoutRef.current);
+
+    if (socket && activeConversationId) {
+      socket.emit("stopTyping", {
+        receiverId: activeConversationId,
+      });
+    }
+
     if (didSendMessage) playSoundIfEnabled();
   };
 
   const handleComposerTextChange = (event) => {
-    setComposerText(event.target.value);
+    const value = event.target.value;
+
+    setComposerText(value);
     playSoundIfEnabled();
+
+    if (!socket || !activeConversationId) return;
+
+    socket.emit("typing", {
+      receiverId: activeConversationId,
+    });
+
+    clearTimeout(typingTimeoutRef.current);
+
+    typingTimeoutRef.current = setTimeout(() => {
+      socket.emit("stopTyping", {
+        receiverId: activeConversationId,
+      });
+    }, 500);
   };
 
   const handleMediaPick = async (event) => {

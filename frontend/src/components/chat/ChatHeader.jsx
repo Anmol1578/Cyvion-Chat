@@ -5,6 +5,7 @@ import { useChatStore } from "../../store/useChatStore";
 import { useSelectedConversation } from "../../hooks/useSelectedConversation";
 
 export function ChatHeader() {
+  const isTyping = useChatStore((state) => state.isTyping);
   const setActiveConversationId = useChatStore(
     (state) => state.setActiveConversationId,
   );
@@ -48,7 +49,9 @@ export function ChatHeader() {
             {activeConversation.peer.name}
           </p>
           <p className="truncate text-xs text-muted">
-            {activeConversation.peer.isOnline ? (
+            {isTyping ? (
+              <span className="font-medium text-accent">Typing…</span>
+            ) : activeConversation.peer.isOnline ? (
               <span className="font-medium text-emerald-600 dark:text-emerald-400">
                 Online
               </span>

@@ -19,6 +19,10 @@ function ChatPage() {
   const unsubscribeFromMessages = useChatStore(
     (state) => state.unsubscribeFromMessages,
   );
+  const subscribeToTyping = useChatStore((state) => state.subscribeToTyping);
+  const unsubscribeFromTyping = useChatStore(
+    (state) => state.unsubscribeFromTyping,
+  );
 
   const { activeConversation, activeConversationId, isLargeScreen } =
     useSelectedConversation();
@@ -37,7 +41,15 @@ function ChatPage() {
   useEffect(() => {
     if (!activeConversationId) return;
     getMessages(activeConversationId);
-  }, [getMessages, activeConversationId]);
+    subscribeToTyping(activeConversationId);
+
+    return () => unsubscribeFromTyping();
+  }, [
+    getMessages,
+    activeConversationId,
+    subscribeToTyping,
+    unsubscribeFromTyping,
+  ]);
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
