@@ -11,6 +11,7 @@ export const useChatStore = create(
       users: [],
       conversations: [],
       messages: [],
+      unreadCounts: {},
       selectedUser: null,
       isConversationsLoading: false,
       isUsersLoading: false,
@@ -21,6 +22,7 @@ export const useChatStore = create(
       composerText: "",
       isSoundEnabled: true,
       isSendingMedia: false,
+      isSendingText: false,
 
       getUsers: async () => {
         set({ isUsersLoading: true });
@@ -29,7 +31,8 @@ export const useChatStore = create(
           set((state) => ({
             users: res.data,
             selectedUser:
-              state.selectedUser && res.data.some((user) => user._id === state.selectedUser._id)
+              state.selectedUser &&
+              res.data.some((user) => user._id === state.selectedUser._id)
                 ? state.selectedUser
                 : null,
           }));
@@ -57,41 +60,74 @@ export const useChatStore = create(
         set({ isMessagesLoading: true });
         try {
           const res = await axiosInstance.get(`/messages/${userId}`);
+          // Guard against race conditions if the user switched chats mid-request
+          if (get().activeConversationId !== userId) return;
           set({ messages: res.data });
         } catch (error) {
-          toast.error(error.response?.data?.message || "Failed to load messages");
+          if (get().activeConversationId === userId) {
+            toast.error(
+              error.response?.data?.message || "Failed to load messages",
+            );
+          }
         } finally {
-          set({ isMessagesLoading: false });
+          if (get().activeConversationId === userId) {
+            set({ isMessagesLoading: false });
+          }
         }
       },
 
       sendMessage: async (messageData) => {
-        const { selectedUser, messages } = get();
+        const { selectedUser } = get();
         if (!selectedUser) return false;
 
+        const isMedia = messageData instanceof FormData;
         try {
-          const res = await axiosInstance.post(`/messages/send/${selectedUser._id}`, messageData);
-          set({ messages: [...messages, res.data], composerText: "" });
+          const res = await axiosInstance.post(
+            `/messages/send/${selectedUser._id}`,
+            messageData,
+          );
+          set((state) => ({
+            messages: [...state.messages, res.data],
+            ...(isMedia ? {} : { composerText: "" }),
+          }));
           get().getConversations();
           return true;
         } catch (error) {
-          toast.error(error.response?.data?.message || "Failed to send message");
+          toast.error(
+            error.response?.data?.message || "Failed to send message",
+          );
           return false;
         }
       },
 
-      subscribeToMessages: (userId) => {
-        if (!userId) return;
-
+      subscribeToMessages: () => {
         const socket = useAuthStore.getState().socket;
         if (!socket) return;
 
         socket.off("newMessage");
         socket.on("newMessage", (newMessage) => {
-          // if im not the receiver don't do anything just return
-          if (String(newMessage.senderId) !== String(userId)) return;
+          const activeId = get().activeConversationId;
+          const senderId = String(newMessage.senderId);
 
-          set({ messages: [...get().messages, newMessage] });
+          if (activeId && senderId === String(activeId)) {
+            set((state) => {
+              const alreadyExists = state.messages.some(
+                (m) => m._id === newMessage._id,
+              );
+              if (alreadyExists) return state;
+              return { messages: [...state.messages, newMessage] };
+            });
+          } else {
+            const authUserId = useAuthStore.getState().authUser?._id;
+            if (senderId !== String(authUserId)) {
+              set((state) => ({
+                unreadCounts: {
+                  ...state.unreadCounts,
+                  [senderId]: (state.unreadCounts[senderId] || 0) + 1,
+                },
+              }));
+            }
+          }
 
           get().getConversations();
         });
@@ -105,14 +141,25 @@ export const useChatStore = create(
       setSelectedUser: (selectedUser) => set({ selectedUser }),
 
       setActiveConversationId: (activeConversationId) => {
-        set((state) => ({
-          activeConversationId,
-          selectedUser:
-            state.users.find((user) => user._id === activeConversationId) ||
-            state.conversations.find((user) => user._id === activeConversationId) ||
-            null,
-          messages: activeConversationId ? state.messages : [],
-        }));
+        set((state) => {
+          const isSame = state.activeConversationId === activeConversationId;
+          const nextUnread = { ...state.unreadCounts };
+          if (activeConversationId) {
+            delete nextUnread[String(activeConversationId)];
+          }
+          return {
+            activeConversationId,
+            unreadCounts: nextUnread,
+            selectedUser:
+              state.users.find((user) => user._id === activeConversationId) ||
+              state.conversations.find(
+                (user) => user._id === activeConversationId,
+              ) ||
+              null,
+            messages: isSame ? state.messages : [],
+            isMessagesLoading: activeConversationId && !isSame ? true : false,
+          };
+        });
       },
 
       setSearchQuery: (searchQuery) => set({ searchQuery }),
@@ -122,9 +169,16 @@ export const useChatStore = create(
 
       sendTextMessage: async (conversationId) => {
         const messageText = get().composerText.trim();
-        if (!conversationId || !messageText) return false;
+        if (!conversationId || !messageText || get().isSendingText) {
+          return false;
+        }
 
-        return get().sendMessage({ text: messageText });
+        set({ isSendingText: true });
+        try {
+          return await get().sendMessage({ text: messageText });
+        } finally {
+          set({ isSendingText: false });
+        }
       },
 
       sendMediaMessage: async ({ conversationId, file }) => {

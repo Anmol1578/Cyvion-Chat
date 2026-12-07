@@ -1,15 +1,15 @@
-import { useWallpaper } from "../context/wallpaper";
+import { useAuthStore } from "../store/useAuthStore";
 import { useChatStore } from "../store/useChatStore";
 import { useSelectedConversation } from "../hooks/useSelectedConversation";
 import { useEffect } from "react";
+import { ChatNavRail } from "../components/chat/ChatNavRail";
 import ChatSidebar from "../components/chat/ChatSidebar";
 import { ChatHeader } from "../components/chat/ChatHeader";
 import { MessageList } from "../components/chat/MessageList";
 import { ChatComposer } from "../components/chat/ChatComposer";
 
 function ChatPage() {
-  const { frameStyle } = useWallpaper();
-
+  const socket = useAuthStore((state) => state.socket);
   const getConversations = useChatStore((state) => state.getConversations);
   const getMessages = useChatStore((state) => state.getMessages);
   const getUsers = useChatStore((state) => state.getUsers);
@@ -29,39 +29,31 @@ function ChatPage() {
   }, [getConversations, getUsers]);
 
   useEffect(() => {
-    if (!activeConversationId) return;
-
-    getMessages(activeConversationId);
-    subscribeToMessages(activeConversationId);
-
-    // cleanup
+    if (!socket) return;
+    subscribeToMessages();
     return () => unsubscribeFromMessages();
-  }, [
-    getMessages,
-    activeConversationId,
-    subscribeToMessages,
-    unsubscribeFromMessages,
-  ]);
+  }, [socket, subscribeToMessages, unsubscribeFromMessages]);
+
+  useEffect(() => {
+    if (!activeConversationId) return;
+    getMessages(activeConversationId);
+  }, [getMessages, activeConversationId]);
 
   return (
-    <div
-      className="flex h-dvh flex-col overflow-hidden p-2 sm:p-3 md:p-8"
-      style={frameStyle}
-    >
-      <div className="mx-auto flex w-full max-w-6xl flex-1 overflow-hidden rounded-2xl border border-border bg-background text-foreground">
-        <ChatSidebar />
+    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      <ChatNavRail />
 
-        <div
-          className={`flex-1 flex-col overflow-hidden ${
-            !isLargeScreen && !activeConversationId ? "hidden lg:flex" : "flex"
-          }`}
-        >
-          <ChatHeader />
-          <MessageList />
+      <ChatSidebar />
 
-          {activeConversation ? <ChatComposer /> : null}
-        </div>
-      </div>
+      <main
+        className={`relative flex-1 flex-col overflow-hidden bg-background ${
+          !isLargeScreen && !activeConversationId ? "hidden lg:flex" : "flex"
+        }`}
+      >
+        {activeConversation ? <ChatHeader /> : null}
+        <MessageList />
+        {activeConversation ? <ChatComposer /> : null}
+      </main>
     </div>
   );
 }
