@@ -1,15 +1,12 @@
 <div align="center">
 
+<img src="frontend/public/favicon.svg" width="56" height="56" alt="Cyvion-Chat logo" />
+
 # Cyvion-Chat
 
 **A calm, real-time messaging platform built with React, Express, Socket.IO, MongoDB, and Clerk.**
 
-[![React](https://img.shields.io/badge/React-19-18181B?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
-[![Express](https://img.shields.io/badge/Express-5-18181B?style=flat-square&logo=express&logoColor=white)](https://expressjs.com)
-[![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-18181B?style=flat-square&logo=socketdotio&logoColor=white)](https://socket.io)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-18181B?style=flat-square&logo=mongodb&logoColor=47A248)](https://www.mongodb.com)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-18181B?style=flat-square&logo=tailwindcss&logoColor=06B6D4)](https://tailwindcss.com)
-[![Clerk](https://img.shields.io/badge/Auth-Clerk-18181B?style=flat-square&logo=clerk&logoColor=white)](https://clerk.com)
+`React 19` · `Express 5` · `Socket.IO 4.8` · `MongoDB` · `Tailwind CSS v4` · `Clerk`
 
 [Live Demo](https://cyvion-chat.onrender.com) · [Features](#-features) · [Tech Stack](#-tech-stack) · [Getting Started](#-getting-started) · [API & Socket Events](#-api--socket-events)
 
