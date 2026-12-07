@@ -1,55 +1,67 @@
-import { APP_NAME } from "../AppLogo";
-import { AuthHeroPattern } from "./AuthHeroPattern";
+import { APP_NAME, AppLogo } from "../AppLogo";
 
-const heroPanelClassName = [
-  "relative flex min-h-[min(320px,42vh)] shrink-0 flex-col overflow-hidden",
-  "bg-[#E8E8ED] dark:bg-black",
-  "md:w-[44%] md:max-w-xl md:border-r md:border-black/10 dark:md:border-white/10",
-  "lg:w-[42%] lg:max-w-none",
-].join(" ");
-
-const heroImageClassName = [
-  "h-auto max-h-[min(44vh,380px)] w-[min(92%,19rem)]",
-  "animate-[auth-float-y_4.5s_ease-in-out_infinite]",
-  "object-contain object-center select-none motion-reduce:animate-none",
-  "sm:w-[min(88%,21rem)] md:max-h-[min(52vh,440px)] md:w-[min(90%,22rem)]",
-].join(" ");
+const pillars = [
+  {
+    title: "Real-time delivery",
+    description: "Messages and live online presence stay synchronized as you type.",
+  },
+  {
+    title: "Media in full clarity",
+    description: "Share photos and videos directly inside any conversation.",
+  },
+  {
+    title: "Private by design",
+    description: "Authenticated sessions managed securely through Clerk.",
+  },
+];
 
 export function AuthHeroPanel() {
   return (
-    <section className={heroPanelClassName}>
-      <AuthHeroPattern />
-
-      <div className="relative z-1 flex flex-1 flex-col px-6 pb-6 pt-8 md:px-8 md:pb-8 md:pt-10">
-        <div className="text-center md:text-left">
-          <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.28em] text-zinc-500 dark:text-[#636366]">
-            Secure gateway
-          </p>
-          <h2 className="text-balance font-mono text-[1.15rem] font-semibold uppercase leading-snug tracking-[0.06em] text-zinc-900 dark:text-white sm:text-[1.25rem]">
-            Open {APP_NAME}
-          </h2>
-          <p className="mx-auto mt-2.5 max-w-[22rem] text-pretty font-mono text-[11px] font-medium leading-relaxed tracking-wide text-zinc-600 dark:text-[#98989D] md:mx-0 md:max-w-none">
-            Chats, photos, and reactions stay in sync—sign in on the right to
-            continue.
-          </p>
-        </div>
-
-        <div className="flex flex-1 items-center justify-center py-6 md:py-4">
-          <img
-            src="/auth.png"
-            alt=""
-            width={640}
-            height={640}
-            className={heroImageClassName}
-            draggable={false}
-            decoding="async"
-          />
-        </div>
-
-        <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500 dark:text-[#636366] md:text-left">
-          End-to-end session · Encrypted in transit
-        </p>
+    <aside className="hidden w-[48%] shrink-0 flex-col justify-between border-r border-zinc-200/90 bg-[#F7F7F5] px-12 py-10 lg:flex xl:px-16 xl:py-12">
+      {/* Top brand mark */}
+      <div className="flex items-center gap-2.5">
+        <AppLogo size={30} className="rounded-lg" alt="" />
+        <span className="text-[15px] font-semibold tracking-tight text-zinc-900">
+          {APP_NAME}
+        </span>
       </div>
-    </section>
+
+      {/* Editorial centerpiece */}
+      <div className="my-auto max-w-md py-10">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+          Private Messaging
+        </p>
+
+        <h1 className="mt-4 text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-zinc-900 xl:text-[2.85rem]">
+          Thoughtful conversations,{" "}
+          <span className="font-editorial text-[1.12em] font-normal italic text-zinc-700">
+            effortlessly in sync.
+          </span>
+        </h1>
+
+        <p className="mt-4 text-[15px] leading-relaxed text-zinc-500">
+          A calm, focused space to message your contacts, share media, and stay
+          connected without the noise.
+        </p>
+
+        <div className="mt-10 divide-y divide-zinc-200/80 border-y border-zinc-200/80">
+          {pillars.map((item) => (
+            <div key={item.title} className="py-3.5">
+              <p className="text-[13.5px] font-semibold text-zinc-900">
+                {item.title}
+              </p>
+              <p className="mt-0.5 text-[13px] leading-relaxed text-zinc-500">
+                {item.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Subtle footer */}
+      <p className="text-xs text-zinc-400">
+        &copy; {new Date().getFullYear()} {APP_NAME}
+      </p>
+    </aside>
   );
 }

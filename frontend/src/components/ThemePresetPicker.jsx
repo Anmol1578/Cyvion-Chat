@@ -16,26 +16,34 @@ export function ThemePresetPicker() {
   return (
     <Modal.Root state={modal}>
       <Modal.Trigger>
-        <Button variant="ghost" size="sm" isIconOnly className="text-foreground">
-          <Palette className="size-5" />
+        <Button
+          variant="ghost"
+          size="sm"
+          isIconOnly
+          aria-label="Accent theme"
+          className="rounded-xl text-foreground/80 transition-colors hover:bg-surface hover:text-foreground"
+        >
+          <Palette className="size-4.5" />
         </Button>
       </Modal.Trigger>
 
-      <Modal.Backdrop variant="opaque">
+      <Modal.Backdrop variant="blur">
         <Modal.Container size="md" scroll="inside" placement="center">
-          <Modal.Dialog className="max-h-[85dvh] border border-white/10 bg-[#2a2a2c] text-foreground shadow-2xl">
-            <Modal.Header className="flex flex-row items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <Modal.Heading className="text-lg font-semibold tracking-tight text-white">
-                Accent theme
-              </Modal.Heading>
+          <Modal.Dialog className="max-h-[85dvh] rounded-3xl border border-border bg-background/95 text-foreground shadow-2xl backdrop-blur-2xl">
+            <Modal.Header className="flex flex-row items-center justify-between gap-3 border-b border-border pb-3.5">
+              <div>
+                <Modal.Heading className="text-base font-semibold tracking-tight text-foreground">
+                  Accent theme
+                </Modal.Heading>
+                <p className="mt-0.5 text-xs text-muted">
+                  Personalize buttons, active bubbles, and focus rings
+                </p>
+              </div>
               <Modal.CloseTrigger />
             </Modal.Header>
 
             <Modal.Body className="isolate pt-4">
-              <p className="mb-4 text-sm text-zinc-400">
-                HeroUI components use the accent color for primary actions and focus.
-              </p>
-              <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                 {HERO_UI_THEME_PRESETS.map((p) => {
                   const selected = themePreset === p.id;
                   return (
@@ -44,16 +52,16 @@ export function ThemePresetPicker() {
                       type="button"
                       onClick={() => handleSelect(p.id)}
                       className={[
-                        "relative flex flex-col items-center gap-2 rounded-xl p-2 text-center transition-colors",
+                        "group relative flex flex-col items-center gap-2 rounded-2xl p-2.5 text-center transition-all duration-200",
                         selected
-                          ? "bg-white/10 ring-2 ring-accent ring-offset-2 ring-offset-[#2a2a2c]"
-                          : "hover:bg-white/6",
+                          ? "bg-accent-soft/80 ring-2 ring-accent ring-offset-2 ring-offset-background"
+                          : "hover:bg-surface/90",
                       ].join(" ")}
                       aria-pressed={selected}
                     >
                       <span className="relative">
                         <span
-                          className="block size-14 shrink-0 rounded-full shadow-md ring-1 ring-white/20"
+                          className="block size-12 shrink-0 rounded-full shadow-md ring-1 ring-black/10 transition-transform duration-200 group-hover:scale-105 dark:ring-white/15 sm:size-13"
                           style={{ background: p.swatch }}
                         />
 
@@ -66,7 +74,7 @@ export function ThemePresetPicker() {
                       <span
                         className={[
                           "text-[11px] font-medium leading-tight",
-                          selected ? "text-white" : "text-zinc-400",
+                          selected ? "text-foreground font-semibold" : "text-muted",
                         ].join(" ")}
                       >
                         {p.label}
