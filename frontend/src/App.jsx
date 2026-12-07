@@ -1,4 +1,3 @@
-import { WallpaperProvider } from "./context/WallpaperContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Routes, Route, Navigate } from "react-router";
 import ChatPage from "./pages/ChatPage";
@@ -21,27 +20,31 @@ function App() {
 
     if (isSignedIn) checkAuth();
     else clearAuth();
-  }, [clearAuth, clearAuth, isLoaded, isSignedIn]);
+  }, [checkAuth, clearAuth, isLoaded, isSignedIn]);
 
   if (!isLoaded || (isSignedIn && isCheckingAuth)) return <PageLoader />;
 
   return (
     <ThemeProvider>
-      <WallpaperProvider>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              isSignedIn ? <ChatPage /> : <Navigate to="/auth" replace />
-            }
-          />
-          <Route
-            path="/auth"
-            element={!isSignedIn ? <AuthPage /> : <Navigate to={"/"} replace />}
-          />
-        </Routes>
-        <Toaster />
-      </WallpaperProvider>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            isSignedIn ? <ChatPage /> : <Navigate to="/auth" replace />
+          }
+        />
+        <Route
+          path="/auth"
+          element={!isSignedIn ? <AuthPage /> : <Navigate to="/" replace />}
+        />
+      </Routes>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          className:
+            "!rounded-2xl !border !border-border !bg-background/95 !text-foreground !shadow-lg !backdrop-blur-md !text-sm",
+        }}
+      />
     </ThemeProvider>
   );
 }
