@@ -62,7 +62,7 @@ function SidebarThemeArtwork() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 bottom-10 z-0 overflow-hidden select-none"
+      className="pointer-events-none absolute inset-x-0 bottom-2 z-0 overflow-hidden select-none lg:bottom-10"
     >
       <svg
         viewBox="0 0 340 240"
@@ -197,22 +197,22 @@ function ChatSidebar() {
       <SidebarThemeArtwork />
 
       {/* Mobile / Tablet header (hidden on lg where ChatNavRail is shown) */}
-      <div className="relative z-10 shrink-0 border-b border-border bg-background/80 px-3.5 py-3 backdrop-blur-sm lg:hidden">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <AppLogo size={30} className="shrink-0 rounded-lg" alt="" />
+      <div className="relative z-10 shrink-0 border-b border-border bg-background/85 px-3 py-2.5 backdrop-blur-sm lg:hidden">
+        <div className="flex items-center justify-between gap-1.5">
+          <div className="flex min-w-0 items-center gap-2">
+            <AppLogo size={28} className="shrink-0 rounded-lg" alt="" />
             <div className="min-w-0">
-              <p className="truncate text-[15px] font-bold tracking-tight leading-tight">
+              <p className="truncate text-sm font-bold tracking-tight leading-tight">
                 {APP_NAME}
               </p>
-              <p className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
+              <p className="flex items-center gap-1 text-[10.5px] font-medium text-muted">
                 <span className="inline-block size-1.5 rounded-full bg-emerald-500" />
                 {onlinePeers.length} online
               </p>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
             <ThemePresetPicker />
             <ThemeToggle />
             <Button

@@ -104,13 +104,87 @@ export function MessageList() {
           }}
         />
 
-        {/* Subtle geometric architectural blueprint & messaging line-art */}
+        {/* Mobile portrait blueprint & messaging line-art */}
+        <svg
+          viewBox="0 0 400 760"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice"
+          className="h-full w-full text-foreground/[0.07] dark:text-foreground/[0.085] md:hidden"
+        >
+          {/* Diagonal hairlines */}
+          <line x1="0" y1="680" x2="260" y2="420" stroke="currentColor" strokeWidth="0.9" />
+          <line x1="140" y1="340" x2="400" y2="80" stroke="currentColor" strokeWidth="0.9" />
+
+          {/* Concentric orbital rings centered for portrait */}
+          <circle
+            cx="200"
+            cy="380"
+            r="145"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="3 6"
+          />
+          <circle cx="200" cy="380" r="82" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 5" />
+
+          {/* Top-left: speech-bubble arc */}
+          <g className="text-accent/35 dark:text-accent/30">
+            <path
+              d="M96 128 A26 26 0 1 0 58 164 L49 173 L68 170 A26 26 0 0 0 96 158"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="97" cy="143" r="2.8" fill="currentColor" />
+          </g>
+
+          {/* Top-right: paper plane with trail */}
+          <g className="text-accent/35 dark:text-accent/30">
+            <path
+              d="M298 164 L344 142 L322 186 L312 172 Z"
+              stroke="currentColor"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            <path d="M344 142 L312 172" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+            <path
+              d="M248 202 L290 176"
+              stroke="currentColor"
+              strokeWidth="1.15"
+              strokeDasharray="3 5"
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* Bottom-left: four-point star */}
+          <path
+            d="M78 558 C 78 574, 90 586, 106 586 C 90 586, 78 598, 78 614 C 78 598, 66 586, 50 586 C 66 586, 78 574, 78 558 Z"
+            stroke="currentColor"
+            strokeWidth="1.15"
+            strokeLinejoin="round"
+            className="text-accent/30"
+          />
+
+          {/* Bottom-right: concentric node & diamond */}
+          <circle cx="318" cy="596" r="22" stroke="currentColor" strokeWidth="1" strokeDasharray="2 4" />
+          <circle cx="318" cy="596" r="7" stroke="currentColor" strokeWidth="1" />
+          <path
+            d="M236 626 L246 616 L256 626 L246 636 Z"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+            className="text-accent/30"
+          />
+        </svg>
+
+        {/* Desktop geometric architectural blueprint & messaging line-art */}
         <svg
           viewBox="0 0 1200 760"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="xMidYMid slice"
-          className="h-full w-full text-foreground/[0.065] dark:text-foreground/[0.08]"
+          className="hidden h-full w-full text-foreground/[0.065] dark:text-foreground/[0.08] md:block"
         >
           {/* Diagonal architectural hairlines */}
           <line

@@ -56,8 +56,8 @@ function AuthBackground() {
       />
 
       {/* Subtle concentric hairline rings */}
-      <div className="absolute left-1/2 top-1/2 size-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-200/55 dark:border-zinc-800/70" />
-      <div className="absolute left-1/2 top-1/2 size-[840px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-200/35 dark:border-zinc-800/45" />
+      <div className="absolute left-1/2 top-1/2 size-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-200/55 dark:border-zinc-800/70 sm:size-[560px]" />
+      <div className="absolute left-1/2 top-1/2 size-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-200/35 dark:border-zinc-800/45 sm:size-[840px]" />
 
       {/* Quiet peripheral conversation fragments (desktop only) */}
       <div className="mx-auto hidden h-full w-full max-w-[1440px] lg:block">
@@ -237,8 +237,60 @@ function AuthPage() {
         </div>
       </header>
 
-      <main className="relative z-10 flex flex-1 items-center justify-center px-5 py-12 sm:px-8">
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 px-4 py-6 sm:px-8 sm:py-10">
+        {/* Mobile/Tablet top messaging cues (hidden on lg where full peripheral layout shows) */}
+        <div
+          aria-hidden
+          className="pointer-events-none flex w-full max-w-md items-center justify-between gap-2 select-none lg:hidden"
+        >
+          <div className="flex items-center gap-2 rounded-2xl rounded-bl-xs border border-zinc-200/85 bg-white/85 px-2.5 py-1.5 shadow-2xs backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/85">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-[9px] font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+              NK
+            </span>
+            <span className="text-[11px] text-zinc-600 dark:text-zinc-300">
+              Design sync at 11?
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 rounded-full border border-zinc-200/85 bg-white/85 py-1 pl-1.5 pr-2.5 shadow-2xs backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/85">
+            <div className="flex -space-x-1.5">
+              <span className="flex size-4.5 items-center justify-center rounded-full bg-zinc-800 text-[8px] font-semibold text-white ring-1 ring-white dark:ring-zinc-900">
+                AC
+              </span>
+              <span className="flex size-4.5 items-center justify-center rounded-full bg-emerald-100 text-[8px] font-semibold text-emerald-800 ring-1 ring-white dark:bg-emerald-900 dark:text-emerald-200 dark:ring-zinc-900">
+                NK
+              </span>
+            </div>
+            <span className="size-1.5 rounded-full bg-emerald-500" />
+            <span className="text-[10.5px] font-medium text-zinc-600 dark:text-zinc-300">
+              Active
+            </span>
+          </div>
+        </div>
+
         <AuthActionPanel />
+
+        {/* Mobile/Tablet bottom messaging cues */}
+        <div
+          aria-hidden
+          className="pointer-events-none flex w-full max-w-md items-center justify-between gap-2 select-none lg:hidden"
+        >
+          <div className="flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 px-3 py-1 shadow-2xs backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/80">
+            <span className="flex items-center gap-0.5">
+              <span className="size-1 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.2s]" />
+              <span className="size-1 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.1s]" />
+              <span className="size-1 animate-bounce rounded-full bg-zinc-400" />
+            </span>
+            <span className="text-[10.5px] font-medium text-zinc-500 dark:text-zinc-400">
+              Sarah is typing
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 rounded-2xl rounded-br-xs bg-zinc-900 px-3 py-1.5 text-[11px] text-white shadow-xs dark:bg-zinc-800">
+            <span>Joining now</span>
+            <CheckCheckIcon className="size-3 text-emerald-400" />
+          </div>
+        </div>
       </main>
 
       <footer className="relative z-10 py-5 text-center text-xs text-zinc-400 dark:text-zinc-600">

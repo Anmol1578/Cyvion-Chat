@@ -91,7 +91,7 @@ export function ChatComposer() {
   const canSend = Boolean(composerText.trim()) && !isSendingText;
 
   return (
-    <footer className="shrink-0 border-t border-border bg-background px-3 py-2.5 sm:px-4">
+    <footer className="shrink-0 border-t border-border bg-background px-2.5 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-2.5">
       {isSendingMedia ? (
         <div className="mb-2 flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted">
           <LoaderIcon
@@ -141,7 +141,7 @@ export function ChatComposer() {
               handleSend();
             }
           }}
-          className="cyvion-scroll max-h-30 min-h-8.5 flex-1 resize-none border-0 bg-transparent px-1.5 py-1 text-sm shadow-none outline-none focus:ring-0"
+          className="cyvion-scroll max-h-30 min-h-8.5 flex-1 resize-none border-0 bg-transparent px-1.5 py-1 text-[15px] shadow-none outline-none focus:ring-0 sm:text-sm"
         />
 
         <Button
